@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- deployment.yaml
+
+# Thử tính năng đổi Image của Kustomize
+images:
+- name: nginx
+  newName: bitnami/nginx
+  newTag: latest
+
+# Thử tính năng tự đẻ Secret (Base64)
+secretGenerator:
+- name: my-auth-secret
+  literals:
+  - username=admin
+  - password=pixta-secret

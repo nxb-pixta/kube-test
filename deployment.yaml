@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anime-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: anime
+  template:
+    metadata:
+      labels:
+        app: anime
+    spec:
+      containers:
+      - name: main
+        image: nginx:alpine # Dùng tạm nginx để test
+        ports:
+        - containerPort: 80
